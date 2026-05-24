@@ -97,7 +97,6 @@ export default class TripPresenter {
           pointPresenter = this.#pointsPresenter.get(updatedPoint.id);
           pointPresenter?.setSaving();
           await this.#pointsModel.updatePoint(updateType, updatedPoint);
-          // УБРАТЬ pointPresenter?.setAborting();
           break;
 
         case UserAction.ADD_POINT:
@@ -105,7 +104,6 @@ export default class TripPresenter {
           pointPresenter?.setSaving();
           await this.#pointsModel.addPoint(updateType, updatedPoint);
           this.#isNewPointCreating = false;
-          // УБРАТЬ pointPresenter?.setAborting();
           break;
 
         case UserAction.DELETE_POINT:
@@ -118,7 +116,6 @@ export default class TripPresenter {
           pointPresenter = this.#pointsPresenter.get(updatedPoint.id);
           pointPresenter?.setDeleting();
           await this.#pointsModel.deletePoint(updateType, updatedPoint);
-          // УБРАТЬ pointPresenter?.setAborting();
           break;
       }
     } catch (err) {
